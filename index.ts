@@ -74,3 +74,27 @@
 
 // const nums: number[] = [-2, 1, -3, 4, -1, 2, 1, -5, 4];
 // console.log(maxSubArray(nums));
+
+
+// Pair Sum Problem: Return pair in sorted array with target sum
+// Time Complexity: O(n)
+const findPairSum = (arr:number[], size:number, target:number) => {
+    let i=0;
+    let j=size-1;
+    let sum = 0;
+    while(i<j){
+        sum = arr[i]+arr[j];
+        if(sum>target){
+            j--;
+        } else if(sum<target){
+            i++;
+        } else if(sum==target){
+            return `sum of [${arr[i]}, ${arr[j]}] = ${target}`;
+        } else{
+            return "Invalid target";
+        }
+    }
+}
+const array = [2, 7, 11, 15];
+const target = 18;
+console.log(findPairSum(array, array.length, target));
