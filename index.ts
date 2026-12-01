@@ -78,23 +78,42 @@
 
 // Pair Sum Problem: Return pair in sorted array with target sum
 // Time Complexity: O(n)
-const findPairSum = (arr:number[], size:number, target:number) => {
-    let i=0;
-    let j=size-1;
-    let sum = 0;
-    while(i<j){
-        sum = arr[i]+arr[j];
-        if(sum>target){
-            j--;
-        } else if(sum<target){
-            i++;
-        } else if(sum==target){
-            return `sum of [${arr[i]}, ${arr[j]}] = ${target}`;
-        } else{
-            return "Invalid target";
-        }
+// const findPairSum = (arr:number[], size:number, target:number) => {
+//     let i=0;
+//     let j=size-1;
+//     let sum = 0;
+//     while(i<j){
+//         sum = arr[i]+arr[j];
+//         if(sum>target){
+//             j--;
+//         } else if(sum<target){
+//             i++;
+//         } else if(sum==target){
+//             return `sum of [${arr[i]}, ${arr[j]}] = ${target}`;
+//         } else{
+//             return "Invalid target";
+//         }
+//     }
+// }
+// const array = [2, 7, 11, 15];
+// const target = 18;
+// console.log(findPairSum(array, array.length, target));
+
+
+
+// Binary search using Recursion
+// Time complexity: O(logn); Space complexity: O(1)
+function search(nums: number[], target: number, start: number=0, end:number=nums.length-1): number {
+    let mid = Math.floor(start + (end-start)/2);
+    if(start>end) return -1;
+    if(target>nums[mid]){
+        return search(nums, target, mid+1, end);
+    }else if(target<nums[mid]){
+        return search(nums, target, start, mid-1);
+    }else{
+        return mid;
     }
-}
-const array = [2, 7, 11, 15];
-const target = 18;
-console.log(findPairSum(array, array.length, target));
+};
+const array = [-1,0,3,5,9,12];
+const target = 9;
+console.log(search(array, target));
