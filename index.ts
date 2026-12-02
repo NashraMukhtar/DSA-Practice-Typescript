@@ -122,21 +122,43 @@
 
 // Bubble Sort
 // Brute Force: O(n^2)
-function bubbleSort(nums:number[]){
-    let n = nums.length;
-    let swap = false; // optimisation. if array is already sorted, it will return the array after running 1 loop
+// function bubbleSort(nums:number[]){
+//     let n = nums.length;
+//     let swap = false; // optimisation. if array is already sorted, it will return the array after running 1 loop
+//     for(let i=0; i<n-1; i++){
+//         for(let j=0; j<n-i-1; j++){
+//             if(nums[j]>nums[j+1]){
+//                 [nums[j],nums[j+1]] = [nums[j+1],nums[j]];
+//                 swap = true;
+//             }
+//         }
+//         if(swap==false) return nums;
+//     }
+//     return nums;
+// }
+// const array = [5, 2, 4, 1, 3];
+// const array1 = [1, 2, 3, 4, 5];
+// console.log(bubbleSort(array));
+// console.log(bubbleSort(array1));
+
+
+
+// Selection Sort
+function selectionSort(nums:number[], n:number){
     for(let i=0; i<n-1; i++){
-        for(let j=0; j<n-i-1; j++){
-            if(nums[j]>nums[j+1]){
-                [nums[j],nums[j+1]] = [nums[j+1],nums[j]];
-                swap = true;
+        let smallestIndex = i;
+        for(let j=i+1; j<n; j++){
+            if(nums[smallestIndex]>nums[j]){
+                smallestIndex = j;
             }
         }
-        if(swap==false) return nums;
+        [nums[smallestIndex], nums[i]] = [nums[i], nums[smallestIndex]];
     }
     return nums;
 }
-const array = [5, 2, 4, 1, 3];
-const array1 = [1, 2, 3, 4, 5];
-console.log(bubbleSort(array));
-console.log(bubbleSort(array1));
+const array = [4, 1, 5, 2, 3];
+const array1 = [5, 4, 3, 2, 1];
+const array2 = [1, 2, 3, 4, 5];
+console.log(selectionSort(array, array.length));
+console.log(selectionSort(array1, array.length));
+console.log(selectionSort(array2, array.length));
