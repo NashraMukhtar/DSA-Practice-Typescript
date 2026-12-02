@@ -103,17 +103,40 @@
 
 // Binary search using Recursion
 // Time complexity: O(logn); Space complexity: O(1)
-function search(nums: number[], target: number, start: number=0, end:number=nums.length-1): number {
-    let mid = Math.floor(start + (end-start)/2);
-    if(start>end) return -1;
-    if(target>nums[mid]){
-        return search(nums, target, mid+1, end);
-    }else if(target<nums[mid]){
-        return search(nums, target, start, mid-1);
-    }else{
-        return mid;
+// function search(nums: number[], target: number, start: number=0, end:number=nums.length-1): number {
+//     let mid = Math.floor(start + (end-start)/2);
+//     if(start>end) return -1;
+//     if(target>nums[mid]){
+//         return search(nums, target, mid+1, end);
+//     }else if(target<nums[mid]){
+//         return search(nums, target, start, mid-1);
+//     }else{
+//         return mid;
+//     }
+// };
+// const array = [-1,0,3,5,9,12];
+// const target = 9;
+// console.log(search(array, target));
+
+
+
+// Bubble Sort
+// Brute Force: O(n^2)
+function bubbleSort(nums:number[]){
+    let n = nums.length;
+    let swap = false; // optimisation. if array is already sorted, it will return the array after running 1 loop
+    for(let i=0; i<n-1; i++){
+        for(let j=0; j<n-i-1; j++){
+            if(nums[j]>nums[j+1]){
+                [nums[j],nums[j+1]] = [nums[j+1],nums[j]];
+                swap = true;
+            }
+        }
+        if(swap==false) return nums;
     }
-};
-const array = [-1,0,3,5,9,12];
-const target = 9;
-console.log(search(array, target));
+    return nums;
+}
+const array = [5, 2, 4, 1, 3];
+const array1 = [1, 2, 3, 4, 5];
+console.log(bubbleSort(array));
+console.log(bubbleSort(array1));
