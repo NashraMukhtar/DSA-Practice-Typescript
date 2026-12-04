@@ -143,22 +143,43 @@
 
 
 
-// Selection Sort
-function selectionSort(nums:number[], n:number){
-    for(let i=0; i<n-1; i++){
-        let smallestIndex = i;
-        for(let j=i+1; j<n; j++){
-            if(nums[smallestIndex]>nums[j]){
-                smallestIndex = j;
+// Selection Sort O(n^2)
+// function selectionSort(nums:number[], n:number){
+//     for(let i=0; i<n-1; i++){
+//         let smallestIndex = i;
+//         for(let j=i+1; j<n; j++){
+//             if(nums[smallestIndex]>nums[j]){
+//                 smallestIndex = j;
+//             }
+//         }
+//         [nums[smallestIndex], nums[i]] = [nums[i], nums[smallestIndex]];
+//     }
+//     return nums;
+// }
+// const array = [4, 1, 5, 2, 3];
+// const array1 = [5, 4, 3, 2, 1];
+// const array2 = [1, 2, 3, 4, 5];
+// console.log(selectionSort(array, array.length));
+// console.log(selectionSort(array1, array.length));
+// console.log(selectionSort(array2, array.length));
+
+
+
+// Insertion Sort O(n^2)
+function InsertionSort(arr: Number[], n:number){
+    for(let i=0; i<n; i++){
+        for(let j=1; j<n; j++){
+            if(arr[j]<arr[j-1]){
+                [arr[j], arr[j-1]] = [arr[j-1], arr[j]];
             }
         }
-        [nums[smallestIndex], nums[i]] = [nums[i], nums[smallestIndex]];
     }
-    return nums;
+    return arr;
 }
+
 const array = [4, 1, 5, 2, 3];
 const array1 = [5, 4, 3, 2, 1];
 const array2 = [1, 2, 3, 4, 5];
-console.log(selectionSort(array, array.length));
-console.log(selectionSort(array1, array.length));
-console.log(selectionSort(array2, array.length));
+console.log(InsertionSort(array, array.length));
+console.log(InsertionSort(array1, array.length));
+console.log(InsertionSort(array2, array.length));
